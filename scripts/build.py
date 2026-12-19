@@ -211,37 +211,40 @@ def color_of(name, mode):
 def svg(data, mode):
     t = THEME[mode]
     items = fold(data["languages"], 11)
+    # GitHub のプロフィール README は見出し 17.5px・本文 14px。画像はその幅（約 846px）にほぼ等倍で出るので、
+    # 見出しは README の見出しより小さく、補足と凡例は本文より小さくして並べたときに浮かないようにする
     W, pad = 840, 2
-    cols, row_h = 4, 30
+    cols, row_h = 4, 24
     rows = (len(items) + cols - 1) // cols
-    bar_y = 64
-    H = bar_y + 12 + 28 + (rows - 1) * row_h + 4
+    bar_y, bar_h = 50, 8
+    first = bar_y + bar_h + 24          # 凡例 1 行目のベースライン
+    H = first + (rows - 1) * row_h + 5
     e = html.escape
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
            f'role="img" aria-label="{e(alt_text(data))}">',
            f'<style>text{{font-family:{FONT}}}</style>',
-           f'<text x="0" y="22" font-size="20" font-weight="600" fill="{t["fg"]}">Languages</text>',
+           f'<text x="0" y="17" font-size="16" font-weight="600" fill="{t["fg"]}">Languages</text>',
            # 自動更新が止まったときに気づけるよう、作った日を右上に出す
-           f'<text x="{W}" y="22" font-size="14" text-anchor="end" fill="{t["sub"]}">Updated {data["until"]}</text>',
-           f'<text x="0" y="46" font-size="14" fill="{t["sub"]}">'
+           f'<text x="{W}" y="17" font-size="12" text-anchor="end" fill="{t["sub"]}">Updated {data["until"]}</text>',
+           f'<text x="0" y="37" font-size="12" fill="{t["sub"]}">'
            f'Based on {data["commits"]:,} commits in the last 12 months, including private repositories</text>',
-           f'<clipPath id="bar"><rect x="0" y="{bar_y}" width="{W}" height="10" rx="5"/></clipPath>',
-           f'<g clip-path="url(#bar)"><rect x="0" y="{bar_y}" width="{W}" height="10" fill="{t["track"]}"/>']
+           f'<clipPath id="bar"><rect x="0" y="{bar_y}" width="{W}" height="{bar_h}" rx="{bar_h / 2}"/></clipPath>',
+           f'<g clip-path="url(#bar)"><rect x="0" y="{bar_y}" width="{W}" height="{bar_h}" fill="{t["track"]}"/>']
     x = 0.0
     usable = W - pad * (len(items) - 1)
     for i, (name, share) in enumerate(items):
         w = usable * share
         color = color_of(name, mode)
-        out.append(f'<rect x="{x:.2f}" y="{bar_y}" width="{max(w, 0):.2f}" height="10" fill="{color}"/>')
+        out.append(f'<rect x="{x:.2f}" y="{bar_y}" width="{max(w, 0):.2f}" height="{bar_h}" fill="{color}"/>')
         x += w + pad
     out.append('</g>')
     col_w = W / cols
     for i, (name, share) in enumerate(items):
-        cx, cy = (i % cols) * col_w, bar_y + 12 + 28 + (i // cols) * row_h - 8
+        cx, cy = (i % cols) * col_w, first + (i // cols) * row_h
         color = color_of(name, mode)
-        out.append(f'<circle cx="{cx + 5}" cy="{cy - 5}" r="5" fill="{color}"/>')
-        out.append(f'<text x="{cx + 16}" y="{cy}" font-size="14" font-weight="600" fill="{t["fg"]}">{e(name)}'
-                   f'<tspan font-weight="400" fill="{t["sub"]}" dx="6">{share * 100:.1f}%</tspan></text>')
+        out.append(f'<circle cx="{cx + 4}" cy="{cy - 4}" r="4" fill="{color}"/>')
+        out.append(f'<text x="{cx + 13}" y="{cy}" font-size="12" font-weight="600" fill="{t["fg"]}">{e(name)}'
+                   f'<tspan font-weight="400" fill="{t["sub"]}" dx="5">{share * 100:.1f}%</tspan></text>')
     out.append('</svg>')
     return '\n'.join(out) + '\n'
 
