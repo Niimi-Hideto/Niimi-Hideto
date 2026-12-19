@@ -72,6 +72,7 @@ THEME = {
     'light': dict(fg='#1f2328', sub='#59636e', track='#eff2f5'),
     'dark': dict(fg='#f0f6fc', sub='#9198a1', track='#262c36'),
 }
+WIDTH, COLS = 840, 4  # 画像の横幅と凡例の列数
 FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
 
 
@@ -213,11 +214,12 @@ def svg(data, mode):
     items = fold(data["languages"], 11)
     # GitHub のプロフィール README は見出し 17.5px・本文 14px。画像はその幅（約 846px）にほぼ等倍で出るので、
     # 見出しは README の見出しより小さく、補足と凡例は本文より小さくして並べたときに浮かないようにする
-    W, pad = 840, 2
-    cols, row_h = 4, 24
+    W, pad = WIDTH, 2
+    cols, row_h = COLS, 24
     rows = (len(items) + cols - 1) // cols
-    bar_y, bar_h = 50, 8
-    first = bar_y + bar_h + 24          # 凡例 1 行目のベースライン
+    sub_y = 41                          # 説明文のベースライン（見出しとのあいだを空ける）
+    bar_y, bar_h = 58, 8
+    first = bar_y + bar_h + 26          # 凡例 1 行目のベースライン
     H = first + (rows - 1) * row_h + 5
     e = html.escape
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
@@ -226,7 +228,7 @@ def svg(data, mode):
            f'<text x="0" y="17" font-size="16" font-weight="600" fill="{t["fg"]}">Languages</text>',
            # 自動更新が止まったときに気づけるよう、作った日を右上に出す
            f'<text x="{W}" y="17" font-size="12" text-anchor="end" fill="{t["sub"]}">Updated {data["until"]}</text>',
-           f'<text x="0" y="37" font-size="12" fill="{t["sub"]}">'
+           f'<text x="0" y="{sub_y}" font-size="12" fill="{t["sub"]}">'
            f'Based on {data["commits"]:,} commits in the last 12 months, including private repositories</text>',
            f'<clipPath id="bar"><rect x="0" y="{bar_y}" width="{W}" height="{bar_h}" rx="{bar_h / 2}"/></clipPath>',
            f'<g clip-path="url(#bar)"><rect x="0" y="{bar_y}" width="{W}" height="{bar_h}" fill="{t["track"]}"/>']
