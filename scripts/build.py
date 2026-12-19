@@ -229,7 +229,7 @@ def svg(data, mode):
            # 自動更新が止まったときに気づけるよう、作った日を右上に出す
            f'<text x="{W}" y="17" font-size="12" text-anchor="end" fill="{t["sub"]}">Updated {data["until"]}</text>',
            f'<text x="0" y="{sub_y}" font-size="12" fill="{t["sub"]}">'
-           f'Based on {data["commits"]:,} commits in the last 12 months, including private repositories</text>',
+           f'Based on {data["commits"]:,} commits that changed code in the last 12 months, including private repositories</text>',
            f'<clipPath id="bar"><rect x="0" y="{bar_y}" width="{W}" height="{bar_h}" rx="{bar_h / 2}"/></clipPath>',
            f'<g clip-path="url(#bar)"><rect x="0" y="{bar_y}" width="{W}" height="{bar_h}" fill="{t["track"]}"/>']
     x = 0.0
