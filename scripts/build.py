@@ -255,7 +255,8 @@ def update_readme(data):
     path = os.path.join(ROOT, 'README.md')
     block = ('<!-- languages:start -->\n<picture>\n'
              '  <source media="(prefers-color-scheme: dark)" srcset="assets/languages-dark.svg">\n'
-             f'  <img src="assets/languages-light.svg" width="100%" alt="{html.escape(alt_text(data))}">\n'
+             # 幅は指定しない。広い画面で引き伸ばさず本来の 840px で出し、狭い画面では GitHub が自動で縮める
+             f'  <img src="assets/languages-light.svg" alt="{html.escape(alt_text(data))}">\n'
              '</picture>\n<!-- languages:end -->')
     text = open(path, encoding='utf-8').read() if os.path.exists(path) else block + '\n'
     text = re.sub(r'<!-- languages:start -->.*?<!-- languages:end -->', lambda _: block, text, flags=re.S)
