@@ -2,7 +2,8 @@
 """プロフィール README の「言語の割合」の画像を作り直す。
 
 数え方
-  - 直近 days 日（既定 365）に、自分のメールで作ったコミットを数える（マージコミットは除く）。
+  - 先月末までの 12 か月に、自分のメールで作ったコミットを数える（マージコミットは除く）。
+    今月の分は入れないので、月のどの日に動かしても同じ期間になる。
   - 言語はコミットで変更したファイルの拡張子で決める。1 コミットが複数の言語に触れたら等分する。
     Markdown・TeX・JSON・画像などコードでないものは数えない。
   - 対象は、自分が読めるリポジトリのうち、期間内に自分のコミットがあるもの（非公開・組織も含む）と、
@@ -108,6 +109,17 @@ def git(args, cwd=None):
     return run([GIT] + auth + args, cwd=cwd)
 
 
+def period(today):
+    """集計する期間。先月末までの 12 か月の、最初の日と最後の日を返す。"""
+    first_of_month = today.replace(day=1)
+    return first_of_month.replace(year=today.year - 1), first_of_month - datetime.timedelta(days=1)
+
+
+def local_time(day, clock):
+    """この Mac の時刻帯での日時（例: 2026-01-01T00:00:00+09:00）。"""
+    return datetime.datetime.combine(day, clock).astimezone()
+
+
 def candidate_repos(cfg, since):
     repos = gh_api('user/repos?affiliation=owner,collaborator,organization_member&per_page=100')
     found = []
@@ -142,8 +154,8 @@ def sync(name):
     return path
 
 
-def commits(path, emails, since):
-    out = run([GIT, '-c', 'core.quotepath=off', 'log', 'HEAD', '--no-merges', f'--since={since}',
+def commits(path, emails, since, until):
+    out = run([GIT, '-c', 'core.quotepath=off', 'log', 'HEAD', '--no-merges', f'--since={since}', f'--until={until}',
                '--format=%x1e%H%x1f%ae', '--name-only'], cwd=path)
     for block in out.split('\x1e')[1:]:
         head, _, files = block.partition('\n')
@@ -159,10 +171,11 @@ def language_of(path):
     return EXT.get(ext)
 
 
-def collect(cfg, offline):
-    days = cfg.get('days', 365)
-    since_dt = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=days)
-    since = since_dt.strftime('%Y-%m-%dT%H:%M:%SZ')
+def collect(cfg, offline, today):
+    first, last = period(today)
+    since_dt = local_time(first, datetime.time.min)
+    since = since_dt.astimezone(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+    until = local_time(last, datetime.time(23, 59, 59)).isoformat()
     if offline:
         names = [d[:-4].replace('__', '/') for d in sorted(os.listdir(REPOS_DIR)) if d.endswith('.git')]
     else:
@@ -173,7 +186,7 @@ def collect(cfg, offline):
     for name in names:
         path = os.path.join(REPOS_DIR, name.replace('/', '__') + '.git') if offline else sync(name)
         repo_langs, repo_commits = collections.Counter(), 0
-        for sha, files in commits(path, emails, since):
+        for sha, files in commits(path, emails, since, until):
             if sha in seen:
                 continue
             seen.add(sha)
@@ -186,12 +199,12 @@ def collect(cfg, offline):
         total += repo_commits
         langs.update(repo_langs)
         per_repo[name] = dict(commits=repo_commits, languages={k: round(v, 2) for k, v in repo_langs.most_common()})
-    return dict(since=since[:10], until=datetime.date.today().isoformat(), days=days, commits=total,
+    return dict(since=first.isoformat(), until=last.isoformat(), commits=total,
                 languages=[[k, v / total] for k, v in langs.most_common()] if total else [], per_repo=per_repo)
 
 
 def fold(languages, keep):
-    top = [l for l in languages if l[1] >= 0.01][:keep]
+    top = languages[:keep]  # 11 個 + Other で、凡例がちょうど 4 列 × 3 行になる
     rest = sum(s for _, s in languages) - sum(s for _, s in top)
     return top + ([['Other', rest]] if rest > 0.0005 else [])
 
@@ -226,10 +239,10 @@ def svg(data, mode):
            f'role="img" aria-label="{e(alt_text(data))}">',
            f'<style>text{{font-family:{FONT}}}</style>',
            f'<text x="0" y="17" font-size="16" font-weight="600" fill="{t["fg"]}">Languages</text>',
-           # 自動更新が止まったときに気づけるよう、作った日を右上に出す
-           f'<text x="{W}" y="17" font-size="12" text-anchor="end" fill="{t["sub"]}">Updated {data["until"]}</text>',
+           # 自動更新が止まったときに気づけるよう、集計した期間を右上に出す
+           f'<text x="{W}" y="17" font-size="12" text-anchor="end" fill="{t["sub"]}">{period_text(data)}</text>',
            f'<text x="0" y="{sub_y}" font-size="12" fill="{t["sub"]}">'
-           f'Based on {data["commits"]:,} commits that changed code in the last 12 months, including private repositories</text>',
+           f'Based on {data["commits"]:,} commits that changed code, including private repositories</text>',
            f'<clipPath id="bar"><rect x="0" y="{bar_y}" width="{W}" height="{bar_h}" rx="{bar_h / 2}"/></clipPath>',
            f'<g clip-path="url(#bar)"><rect x="0" y="{bar_y}" width="{W}" height="{bar_h}" fill="{t["track"]}"/>']
     x = 0.0
@@ -251,9 +264,14 @@ def svg(data, mode):
     return '\n'.join(out) + '\n'
 
 
+def period_text(data):
+    first, last = (datetime.date.fromisoformat(data[k]) for k in ('since', 'until'))
+    return f'{first:%b %Y} – {last:%b %Y}'
+
+
 def alt_text(data):
     parts = ', '.join(f'{n} {s * 100:.1f}%' for n, s in fold(data["languages"], 11))
-    return f'Languages by commit, last 12 months: {parts}'
+    return f'Languages by commit, {period_text(data)}: {parts}'
 
 
 def update_readme(data):
@@ -272,10 +290,12 @@ def main():
     global GH, GIT
     ap = argparse.ArgumentParser()
     ap.add_argument('--offline', action='store_true')
+    ap.add_argument('--today', type=datetime.date.fromisoformat, default=datetime.date.today(),
+                    help='この日に動かしたものとして集計する（確認用。例: 2027-01-01）')
     args = ap.parse_args()
     GH, GIT = tool('gh'), tool('git')
     cfg = json.load(open(CONFIG, encoding='utf-8'))
-    data = collect(cfg, args.offline)
+    data = collect(cfg, args.offline, args.today)
     if not data['commits']:
         sys.exit('コミットが 0 件でした。画像は変更しません')
     os.makedirs(os.path.join(ROOT, 'assets'), exist_ok=True)

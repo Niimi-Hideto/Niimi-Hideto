@@ -9,7 +9,7 @@
     <string>/bin/zsh</string>
     <string>/Users/niimihideto/Developer/Niimi-Hideto/scripts/run.sh</string>
   </array>
-  <!-- 毎日 10:00 に確認する。実際に更新するのは前回から 28 日以上たったときだけ -->
+  <!-- 毎日 10:00 に確認する。実際に更新するのはその月でまだ更新していないときだけ -->
   <key>StartCalendarInterval</key>
   <dict>
     <key>Hour</key>
