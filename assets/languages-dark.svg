@@ -1,42 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="145" viewBox="0 0 840 145" role="img" aria-label="Languages by commit, last 12 months: C++ 33.1%, C# 29.7%, TypeScript 14.3%, Python 7.9%, HTML 3.9%, Nim 3.1%, CSS 2.4%, Astro 2.1%, PowerShell 1.2%, R 1.1%, Other 1.3%">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="145" viewBox="0 0 840 145" role="img" aria-label="Languages by commit, Jan 2026 – Dec 2026: C++ 34.0%, C# 24.7%, TypeScript 16.7%, Python 9.6%, HTML 3.9%, Nim 3.0%, CSS 2.5%, Astro 2.2%, PowerShell 1.1%, R 1.1%, GLSL 0.6%, Other 0.7%">
 <style>text{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif}</style>
 <text x="0" y="17" font-size="16" font-weight="600" fill="#f0f6fc">Languages</text>
-<text x="840" y="17" font-size="12" text-anchor="end" fill="#9198a1">Updated 2026-12-19</text>
-<text x="0" y="41" font-size="12" fill="#9198a1">Based on 745 commits that changed code in the last 12 months, including private repositories</text>
+<text x="840" y="17" font-size="12" text-anchor="end" fill="#9198a1">Jan 2026 – Dec 2026</text>
+<text x="0" y="41" font-size="12" fill="#9198a1">Based on 758 commits that changed code, including private repositories</text>
 <clipPath id="bar"><rect x="0" y="58" width="840" height="8" rx="4.0"/></clipPath>
 <g clip-path="url(#bar)"><rect x="0" y="58" width="840" height="8" fill="#262c36"/>
-<rect x="0.00" y="58" width="271.32" height="8" fill="#f34b7d"/>
-<rect x="273.32" y="58" width="243.25" height="8" fill="#178600"/>
-<rect x="518.56" y="58" width="116.95" height="8" fill="#3178c6"/>
-<rect x="637.51" y="58" width="64.76" height="8" fill="#3572A5"/>
-<rect x="704.27" y="58" width="32.19" height="8" fill="#e34c26"/>
-<rect x="738.46" y="58" width="25.32" height="8" fill="#ffc200"/>
-<rect x="765.78" y="58" width="19.54" height="8" fill="#ab8fc7"/>
-<rect x="787.31" y="58" width="17.06" height="8" fill="#ff5a03"/>
-<rect x="806.37" y="58" width="9.54" height="8" fill="#7387a2"/>
-<rect x="817.91" y="58" width="9.36" height="8" fill="#198CE7"/>
-<rect x="829.27" y="58" width="10.73" height="8" fill="#3d444d"/>
+<rect x="0.00" y="58" width="277.88" height="8" fill="#f34b7d"/>
+<rect x="279.88" y="58" width="201.80" height="8" fill="#178600"/>
+<rect x="483.68" y="58" width="136.60" height="8" fill="#3178c6"/>
+<rect x="622.29" y="58" width="78.60" height="8" fill="#3572A5"/>
+<rect x="702.89" y="58" width="31.57" height="8" fill="#e34c26"/>
+<rect x="736.45" y="58" width="24.82" height="8" fill="#ffc200"/>
+<rect x="763.27" y="58" width="20.05" height="8" fill="#ab8fc7"/>
+<rect x="785.33" y="58" width="17.63" height="8" fill="#ff5a03"/>
+<rect x="804.95" y="58" width="9.35" height="8" fill="#7387a2"/>
+<rect x="816.31" y="58" width="9.17" height="8" fill="#198CE7"/>
+<rect x="827.48" y="58" width="4.86" height="8" fill="#5686a5"/>
+<rect x="834.33" y="58" width="5.67" height="8" fill="#3d444d"/>
 </g>
 <circle cx="4.0" cy="88" r="4" fill="#f34b7d"/>
-<text x="13.0" y="92" font-size="12" font-weight="600" fill="#f0f6fc">C++<tspan font-weight="400" fill="#9198a1" dx="5">33.1%</tspan></text>
+<text x="13.0" y="92" font-size="12" font-weight="600" fill="#f0f6fc">C++<tspan font-weight="400" fill="#9198a1" dx="5">34.0%</tspan></text>
 <circle cx="214.0" cy="88" r="4" fill="#178600"/>
-<text x="223.0" y="92" font-size="12" font-weight="600" fill="#f0f6fc">C#<tspan font-weight="400" fill="#9198a1" dx="5">29.7%</tspan></text>
+<text x="223.0" y="92" font-size="12" font-weight="600" fill="#f0f6fc">C#<tspan font-weight="400" fill="#9198a1" dx="5">24.7%</tspan></text>
 <circle cx="424.0" cy="88" r="4" fill="#3178c6"/>
-<text x="433.0" y="92" font-size="12" font-weight="600" fill="#f0f6fc">TypeScript<tspan font-weight="400" fill="#9198a1" dx="5">14.3%</tspan></text>
+<text x="433.0" y="92" font-size="12" font-weight="600" fill="#f0f6fc">TypeScript<tspan font-weight="400" fill="#9198a1" dx="5">16.7%</tspan></text>
 <circle cx="634.0" cy="88" r="4" fill="#3572A5"/>
-<text x="643.0" y="92" font-size="12" font-weight="600" fill="#f0f6fc">Python<tspan font-weight="400" fill="#9198a1" dx="5">7.9%</tspan></text>
+<text x="643.0" y="92" font-size="12" font-weight="600" fill="#f0f6fc">Python<tspan font-weight="400" fill="#9198a1" dx="5">9.6%</tspan></text>
 <circle cx="4.0" cy="112" r="4" fill="#e34c26"/>
 <text x="13.0" y="116" font-size="12" font-weight="600" fill="#f0f6fc">HTML<tspan font-weight="400" fill="#9198a1" dx="5">3.9%</tspan></text>
 <circle cx="214.0" cy="112" r="4" fill="#ffc200"/>
-<text x="223.0" y="116" font-size="12" font-weight="600" fill="#f0f6fc">Nim<tspan font-weight="400" fill="#9198a1" dx="5">3.1%</tspan></text>
+<text x="223.0" y="116" font-size="12" font-weight="600" fill="#f0f6fc">Nim<tspan font-weight="400" fill="#9198a1" dx="5">3.0%</tspan></text>
 <circle cx="424.0" cy="112" r="4" fill="#ab8fc7"/>
-<text x="433.0" y="116" font-size="12" font-weight="600" fill="#f0f6fc">CSS<tspan font-weight="400" fill="#9198a1" dx="5">2.4%</tspan></text>
+<text x="433.0" y="116" font-size="12" font-weight="600" fill="#f0f6fc">CSS<tspan font-weight="400" fill="#9198a1" dx="5">2.5%</tspan></text>
 <circle cx="634.0" cy="112" r="4" fill="#ff5a03"/>
-<text x="643.0" y="116" font-size="12" font-weight="600" fill="#f0f6fc">Astro<tspan font-weight="400" fill="#9198a1" dx="5">2.1%</tspan></text>
+<text x="643.0" y="116" font-size="12" font-weight="600" fill="#f0f6fc">Astro<tspan font-weight="400" fill="#9198a1" dx="5">2.2%</tspan></text>
 <circle cx="4.0" cy="136" r="4" fill="#7387a2"/>
-<text x="13.0" y="140" font-size="12" font-weight="600" fill="#f0f6fc">PowerShell<tspan font-weight="400" fill="#9198a1" dx="5">1.2%</tspan></text>
+<text x="13.0" y="140" font-size="12" font-weight="600" fill="#f0f6fc">PowerShell<tspan font-weight="400" fill="#9198a1" dx="5">1.1%</tspan></text>
 <circle cx="214.0" cy="136" r="4" fill="#198CE7"/>
 <text x="223.0" y="140" font-size="12" font-weight="600" fill="#f0f6fc">R<tspan font-weight="400" fill="#9198a1" dx="5">1.1%</tspan></text>
-<circle cx="424.0" cy="136" r="4" fill="#3d444d"/>
-<text x="433.0" y="140" font-size="12" font-weight="600" fill="#f0f6fc">Other<tspan font-weight="400" fill="#9198a1" dx="5">1.3%</tspan></text>
+<circle cx="424.0" cy="136" r="4" fill="#5686a5"/>
+<text x="433.0" y="140" font-size="12" font-weight="600" fill="#f0f6fc">GLSL<tspan font-weight="400" fill="#9198a1" dx="5">0.6%</tspan></text>
+<circle cx="634.0" cy="136" r="4" fill="#3d444d"/>
+<text x="643.0" y="140" font-size="12" font-weight="600" fill="#f0f6fc">Other<tspan font-weight="400" fill="#9198a1" dx="5">0.7%</tspan></text>
 </svg>
